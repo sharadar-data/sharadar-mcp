@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sharadar-mcp"
+dynamic = ["version"]
+description = "MCP server for Sharadar: US fundamentals, prices, insiders and institutional holdings for Claude and other AI assistants."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Sharadar" }]
+keywords = ["sharadar", "mcp", "model context protocol", "claude", "fundamentals", "stock prices", "financial data"]
+dependencies = ["sharadar>=0.1.0", "mcp>=2,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+sharadar-mcp = "sharadar_mcp.server:main"
+
+[project.urls]
+Homepage = "https://sharadar.com"
+Documentation = "https://sharadar.com/docs/intro"
+Source = "https://github.com/sharadar-data/sharadar-mcp"
+
+[tool.hatch.version]
+path = "src/sharadar_mcp/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sharadar_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls the real API with the free sample key"]
+addopts = "-m 'not live'"
