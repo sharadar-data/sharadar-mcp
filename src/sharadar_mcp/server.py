@@ -50,6 +50,7 @@ How to use these tools:
 - query_table returns up to {MAX_INLINE_ROWS} rows inline. Ask only for the columns and dates you need.
 - For more rows use save_query, which writes a CSV file locally. Analyse that file with code instead of \
 reading it into the conversation. For a whole table use bulk_download.
+- Only the columns describe_table marks as filters can be filtered on. A filter on any other column is ignored by the API.
 - Dates are YYYY-MM-DD. Delisted tickers are in the same tables as live ones.
 - In fundamentals, pick one `dimension` (for example ARQ for as-reported quarterly, MRY for restated annual).
 
@@ -189,6 +190,8 @@ def query_table(
     sort: one column with a direction, for example "date.asc" or "date.desc".
     filters: other column filters, for example {"dimension": "ARQ"}. Add .gte, .gt,
         .lte or .lt to a column name to compare: {"calendardate.gte": "2020-01-01"}.
+        Only columns that describe_table marks "filter: yes" can be used. The API
+        ignores a filter on any other column, so check before relying on one.
     limit: rows to return, at most 500. Use save_query for more.
     offset: rows to skip, for paging.
     """

@@ -55,7 +55,7 @@ Leave `SHARADAR_API_KEY` out to use the free sample.
 |---|---|
 | `list_tables` | The tables and what each one holds |
 | `describe_table` | The columns of a table, with descriptions and units |
-| `query_table` | Query a table with ticker, date and column filters. Returns up to 500 rows inline |
+| `query_table` | Query a table by ticker, date and its filter columns. Returns up to 500 rows inline |
 | `save_query` | Run a query and write the full result to a local CSV file |
 | `bulk_download` | Download a whole table as a zipped CSV (needs a subscription) |
 | `get_schema` | `CREATE TABLE` statement for Postgres, SQLite or MySQL |
